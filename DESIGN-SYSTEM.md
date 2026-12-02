@@ -1,230 +1,117 @@
-# Systems Impact — Design System
+# Systems Impact design system
 
-> Single source of truth for brand, UI and visual language.
-> Extracted from the production site (`index.html`). Use it for the website,
-> decks / PowerPoint, PDFs, social and any future surface.
+> Source: Drive, Communication > Brand & UI > brand-kit > 07-design-system
+> (`DESIGN-SYSTEM.md`, `tokens.json`, `tokens.css`, 27 Nov 2026). The brand kit
+> holds the fonts, logos, Office templates and per-component notes.
 
-**Personality:** editorial, calm, confident. Warm paper background, near-black ink,
-one warm clay accent, a deep forest green for emphasis. Serif display + clean
-sans body + monospace labels. Generous whitespace. Subtle texture, never loud.
+Consulting and engineering firm: strategy, data and AI, custom systems. The identity is near-black and white with **one violet accent**, a serif display face against a quiet sans, and a hexagon motif that comes from the six layers of the Systems Impact Model. It must read as an established firm, never as a startup.
 
----
+## Content fundamentals
 
-## 1. Color palette
+- Write in the reader's language (the site is English and French). Address the client as "you"; Systems Impact is "we".
+- **Sentence case** for every title, label and button: "Four ways to work together", "Quatre façons de travailler ensemble". Labels are uppercased by style only (`eyebrow`).
+- **Never use em dashes.** Use a colon or a new sentence.
+- Short, plain sentences. Lead with the result. Example from the site: "We start from your strategy and your teams, then build robust systems, with AI where it is useful."
+- **No invented facts.** No figure, client, testimonial or certification that is not true. The figures in use: 20+ years in transformation and complex projects, 11+ years in data and AI, 20+ groups and institutions in the founders' track record, 6 layers.
+- Never say the firm is small. Never mention products from other ventures (Sapian, HelloDesk, EMBRACE:AI).
+- No emoji, no decorative icons.
+- Offer names stay as they are in both languages: Sparring, Clarity, Transformation; Training is "Formation" in French.
 
-### Core tokens
+## Visual foundations
 
-| Token | Hex | Role |
+### Colour
+
+| Brand token | Hex | Role |
 |---|---|---|
-| `--paper` | `#FBF9F4` | Primary background (warm off-white) |
-| `--paper-warm` | `#F4EFE5` | Alternate section background, cards |
-| `--ink` | `#141210` | Primary text, headings, dark buttons |
-| `--ink-2` | `#3A3530` | Body text, secondary text |
-| `--muted` | `#8A847B` | Captions, meta, disabled |
-| `--line` | `#E6E1D6` | Hairline borders, dividers |
-| `--line-2` | `#D6CFBE` | Stronger borders, card edges |
-| `--accent` | `#D6612A` | Primary accent — clay/terracotta (links, eyebrows, CTAs hover) |
-| `--accent-d` | `#9A4419` | Accent dark (gradients, pressed states) |
-| `--forest` | `#0A4E3F` | Emphasis green (italic display words, highlights) |
-| `--forest-2` | `#236B5C` | Forest light (secondary green, charts) |
-| `--glow` | `#FFE9D5` | Soft warm glow / tint behind accent |
+| `ink` | `#0b0b0e` | Headings, body, dark sections |
+| `ink-2` | `#2a2a33` | Secondary dark |
+| `text-2` | `#4a4a57` | Leads and secondary text |
+| `muted` | `#6b6b78` | Eyebrows and tags only |
+| `line` | `#e3e3e7` | Hairlines |
+| `paper` | `#ffffff` | Page background |
+| `paper-2` | `#f4f4f6` | Alternate sections |
+| `accent` | `#6b3df5` | The only hue |
+| `accent-d` | `#5a2ee0` | Small violet text, primary button hover |
+| `accent-l` | `#a891ff` | The accent on `ink` |
+| `accent-tint` | `#efeafe` | Halo, divider slide, callout box |
+| `on-dark` | `#c9c9ce` | Body text on `ink` |
+| `line-dark` | `#ffffff29` | Hairlines on `ink` |
 
-### Usage rules
-- **Background alternates** section by section: `--paper` → `--paper-warm` → `--paper` … for rhythm.
-- **One accent at a time.** Clay `--accent` is the only "loud" color. Forest is for *emphasis*, not decoration.
-- Body copy is `--ink-2`, never pure black; headings are `--ink`.
-- Borders are warm greys (`--line` / `--line-2`), never cool grey.
-- **Contrast:** `--ink` on `--paper` ≈ 15:1 (AAA). `--accent` on `--paper` passes AA for large text / UI — avoid clay for long body copy.
+- Pages sit on `paper`, alternating with `paper-2` sections; one or two `ink` sections per page (dark card, CTA band, footer).
+- Text: `ink` for headings and body, `text-2` for leads and secondary text, `muted` for eyebrows and tags only.
+- `accent` is the only hue. It **marks** (eyebrow hexagons, arrows, the focus ring, hover states) and **fills** only the primary button and one shape per hero. Never two violet fills competing on one screen.
+- On `ink` the accent becomes `accent-l` (`accent` is 3.4:1 there). Body text on ink is `on-dark`, hairlines `line-dark`.
+- `accent-d` for small violet text and the primary button hover.
+- `accent-tint` for a halo, a divider slide or a callout box; never as a page background.
+- Focus ring: 2px solid `accent`, 3px offset.
 
-### Category accents (data, pillars, tags)
-Used for color-coding categories in diagrams and dashboards:
+### Type
 
-| Category | Hex |
-|---|---|
-| Governance | `#3A5A8C` (blue) |
-| Workflows | `#236B5C` (forest-2) |
-| Information Flows | `#5B4A93` (violet) |
-| Human Dynamics | `#B9842A` (amber) |
-| Technology & AI | `#D6612A` (accent) |
-| Economics & Incentives | `#9A4A4A` (clay-red) |
+- **Fraunces** (`display`) 700 for `h1`, `h2`, figures and quotes; 600 for the wordmark weight. Tight tracking (-0.025em), tight leading.
+- **Public Sans** (`sans`) for everything people read: `body` 16px / 1.65, `lead` 20px, `h3` 19px 600.
+- `eyebrow`: 11.5px, 600, 0.14em tracking, uppercase, `muted`, led by a 12px `accent` hexagon.
+- Both faces are on Google Fonts (and in Google Docs and Slides). For Word and PowerPoint, install the static files from the brand kit.
 
----
+| Style | Face | Size / leading | Weight | Tracking |
+|---|---|---|---|---|
+| `h1` | Fraunces | 72px / 0.99 | 700 | -0.025em |
+| `h2` | Fraunces | 52px / 1.04 | 700 | -0.025em |
+| `figure` | Fraunces | 60px / 1 | 700 | -0.03em |
+| `quote` | Fraunces | 30px / 1.25 | 600 | |
+| `h3` | Public Sans | 19px / 1.3 | 600 | -0.01em |
+| `lead` | Public Sans | 20px / 1.5 | 400 | |
+| `body` | Public Sans | 16px / 1.65 | 400 | |
+| `small` | Public Sans | 15px / 1.6 | 400 | |
+| `button` | Public Sans | 14.4px / 1.2 | 600 | |
+| `eyebrow` | Public Sans | 11.5px / 1.2 | 600 | 0.14em |
 
-## 2. Typography
+### Layout
 
-### Families
-| Token | Stack | Use |
+- Container `wrap` 1180px with a `space-3` gutter. Sections `section` 84px top and bottom. Section heads left-aligned, max 780px, `space-6` above the content.
+- Homepage hero centred, every other heading left-aligned.
+- Grids of 2, 3 or 4 cards with a `space-2` gap; they stack to one column under 720px.
+- Spacing: `space-1` 8px, `space-2` 16px, `space-3` 24px, `space-4` 28px, `space-6` 48px. Radii: `radius-sm` 4px, `radius-card` 20px, `radius-pill` 999px.
+
+### Shapes and depth
+
+- **Hexagons are the motif** (flat top: `polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)`): photo frames, portraits, the eyebrow marker, number badges, the diagram hub. Never circles or capsules for photos.
+- Cards: 1px `line` border, `radius-card` on the **top corners only**, no shadow at rest; on hover the border turns `accent` with a soft violet shadow.
+- Buttons are pills (`radius-pill`) with an arrow that slides 4px on hover.
+- Steps are a **pipeline**: a 1px ink line through hollow dots, numbered only when the order is real.
+- A soft violet glow behind heroes. No gradients elsewhere, no grid or checkerboard grounds, no coloured stripe on a card edge, no underline below a title.
+
+### Imagery
+
+- Public-domain photos only (technology, logistics, the city, people at work), always inside hexagons, under a light violet veil.
+- Client logos come from the client's own files, in a hairline grid, greyscale until hover. Never redraw a client logo.
+
+## The logo
+
+- The mark is six stacked hexagonal plates seen in perspective, the six layers of the model: the top plate is `accent` (`accent-l` on ink), the five below fade out.
+- The wordmark is drawn, not typed: Fraunces 650 with 60° cuts on the terminals and a shortened capital I under an accent hexagon. Never retype it in a font, never stretch it, never recolour it.
+- Use the files in **Logos**: horizontal on light or dark, vertical, mark alone, wordmark alone. Keep clear space of at least half the mark's height around it. The mark alone stands in for the logo under 24px.
+- This package ships the horizontal logo and the mark for light and dark grounds, and the favicon, in `src/assets/` (exported as `@systems-impact/ui/assets/*`).
+
+## Office and Google documents
+
+- **Templates** holds PDF previews of the PowerPoint and Word templates. The `.pptx` and `.docx` files are kept in the team's brand kit.
+- Slides: 16:9 wide. Cover and closing on `ink`, section dividers on `accent-tint`, content on `paper` or `paper-2`. Eyebrow at the top left, title in Fraunces 32pt one line, body in Public Sans 14 to 16pt, footer "Systems Impact · Confidentiel" with the mark and the page number.
+- Documents: A4, Fraunces headings, Public Sans 10.5pt body in `text-2`, the logo in the header, "Systems Impact · systems-impact.com" and the page number in the footer.
+
+## In code (`src/tokens.css`)
+
+shadcn already owns the names `accent` (a hover background) and `muted` (a background), so two brand tokens take other names in code:
+
+| Brand name | CSS variable | Tailwind |
 |---|---|---|
-| `--serif` | `'Instrument Serif', Georgia, serif` | Display headings (h1–h3), brand wordmark |
-| `--sans` | `'Geist', system-ui, sans-serif` | Body, UI, paragraphs |
-| `--mono` | `'Geist Mono', ui-monospace, monospace` | Eyebrows, labels, nav, buttons, meta |
+| `accent` | `--brand` | `bg-brand`, `text-brand` |
+| `accent-d` | `--brand-d` | `text-brand-d` |
+| `accent-l` | `--brand-l` | `text-brand-l` |
+| `accent-tint` | `--brand-tint` | `bg-brand-tint` |
+| `muted` | `--subtle` | `text-subtle` |
+| the rest | same name | `bg-paper-2`, `text-text-2`, `text-on-dark`, `border-line-dark` |
 
-Google Fonts weights loaded: Instrument Serif (regular + italic), Geist 300/400/500/600, Geist Mono 400/500.
-
-### Scale (web — fluid `clamp`)
-| Element | Size | Notes |
-|---|---|---|
-| h1 | `clamp(2.6rem, 6.2vw, 5rem)` | Serif, weight 400, line-height 1.05, letter-spacing −0.015em |
-| h2 | `clamp(2rem, 4.4vw, 3.4rem)` | Serif |
-| h3 | `clamp(1.15rem, 1.6vw, 1.4rem)` | Serif |
-| body `p` | `clamp(.98rem, 1.15vw, 1.05rem)` | Sans, line-height 1.7, color `--ink-2` |
-| eyebrow | `.72rem` | Mono, 500, uppercase, letter-spacing .18em, color `--accent` |
-| nav / btn label | `.78rem` | Mono, letter-spacing .05–.06em |
-
-### Signature treatment
-- Headings are **set in serif at weight 400** — never bold the serif.
-- The **emphasis word** in a heading is *italic + forest green* (`.italic { font-style: italic; color: var(--forest) }`).
-  e.g. *"We approach organizations as **living systems**."*
-- **Eyebrow label** = short uppercase mono kicker above each h2, prefixed with a 24px accent rule (`──`).
-
-### Print / slide scale (suggested, 16:9 @ 1920×1080)
-| Element | Size | Use |
-|---|---|---|
-| Slide title | 54–72 px serif | One line, italic emphasis word allowed |
-| Section divider | 96–120 px serif | Full-bleed cover slides |
-| Subhead | 28–34 px sans | |
-| Body / bullets | 20–24 px sans | Max ~3 bullets per slide |
-| Eyebrow / kicker | 14 px mono, uppercase, tracked | Above title |
-| Footnote / source | 12 px mono, `--muted` | |
-
----
-
-## 3. Spacing & layout
-
-- **Container:** max-width `1200px`, side padding `32px`. Narrow variant `780px` for text-heavy blocks.
-- **Section vertical rhythm:** `padding: 130px 0` (hero `140px 0 110px`). On mobile reduce proportionally.
-- **Baseline grid feel:** generous; let whitespace carry the editorial tone.
-- **Z-index:** texture overlay `z:1`, content `z:2`, fixed nav `z:50`.
-
-### Radii
-| Use | Radius |
-|---|---|
-| Cards / panels | `18px` |
-| Dashboard frame | `14px` |
-| Inner tiles | `12px` |
-| Buttons / pills / tags | `999px` (full) |
-
----
-
-## 4. Components
-
-### Buttons
-- **Primary `.btn`:** dark fill (`--ink`), paper text, pill radius, mono `.78rem`.
-  Hover → background `--accent`, lift `translateY(-1px)`, soft clay shadow.
-- **Ghost `.btn--ghost`:** transparent fill, ink text, `--ink` border.
-
-### Nav (fixed header)
-- Translucent paper `rgba(251,249,244,.78)` + `backdrop-filter: blur(14px)`.
-- Bottom hairline appears on scroll (`.scrolled` → `border-bottom: --line`).
-- Links: mono, **lowercase**, letter-spacing .06em, hover → `--accent`.
-- Brand mark: 22px radial clay dot with pulsing animation + double paper/accent ring.
-
-### Cards
-- Background `--paper` or `--paper-warm`, `1px solid --line` (or `--line-2`), radius `18px`.
-- Hover: lift + soft warm shadow `0 12px 32px -14px rgba(10,78,63,.12)` (forest-tinted) or ink-tinted on neutral cards.
-- **No drop shadow on the dashboard frame** — border only (shadows read dirty on warm paper).
-
-### Eyebrow + section head
-```
-[── RECOGNIZABLE PATTERNS]        ← mono accent eyebrow with leading rule
-What leaders tell us most often   ← serif h2, optional italic emphasis word
-```
-
-### Tags / pills
-Full-radius, mono micro-label. Category tags use the category accent colors above.
-
-### Data / dashboard panels
-- Frame: `--paper`, `1px solid --line-2`, radius `14px`, **no shadow**.
-- Category color applied via `--cat` custom property → 3px top border + colored dot before label.
-- Status chips: `.live` (active) / `.soon` (muted, upcoming).
-
----
-
-## 5. Motion
-
-- **Easing:** `ease` / `ease-in-out`, durations `.25s`–`.3s` for UI, `3–3.6s` for ambient (brand pulse).
-- **Scroll reveals:** panels fade + rise (`.dp` → `.show`), staggered top-to-bottom one by one.
-- **Hover:** `translateY(-1px)` lift + shadow on buttons/cards.
-- **Always respect `prefers-reduced-motion`** — disable reveal/animation.
-- Keep motion subtle; nothing bounces or spins.
-
----
-
-## 6. Texture & finish
-
-- Full-viewport **fractal-noise grain** overlay: SVG `feTurbulence`, opacity `.32`, `mix-blend-mode: multiply`, dark-warm tint. Adds paper feel without visible noise.
-- For slides/print: a very light paper grain or flat warm fill both work; keep it subtle.
-
----
-
-## 7. Voice & content
-
-- **Tone:** clear, senior, no hype. Short declaratives.
-- **Headline pattern:** plain statement + one *italic forest* emphasis word.
-- **Eyebrows:** 2–3 words, uppercase, category-like ("Recognizable patterns", "The Engine").
-- Trademark terms: *The Systems Impact Engine™*, *Systems Impact Model™*.
-- Sentence case for headings (not Title Case); lowercase for nav.
-
-### Punctuation — em dashes
-- **Never use the em dash (`—`) anywhere in copy or UI.** Not in prose, labels, captions, aria-labels or table cells.
-- Replace it with the right alternative:
-  - **In prose:** a comma, a colon, or split into two sentences (whichever reads cleanest).
-  - **As a label separator** (e.g. "Flow map — outbound"): use a middot ` · `.
-  - **As a "flat / no change" indicator** in data: use `→`, not `—`.
-- The en dash (`–`) is also avoided in prose; use it only for true numeric ranges if unavoidable.
-
----
-
-## 8. Presentation / PowerPoint quick kit
-
-**Theme colors (set in Slide Master → Theme):**
-
-| Slot | Hex |
-|---|---|
-| Background 1 (light) | `#FBF9F4` |
-| Background 2 (alt) | `#F4EFE5` |
-| Text 1 (dark) | `#141210` |
-| Text 2 | `#3A3530` |
-| Accent 1 | `#D6612A` |
-| Accent 2 | `#0A4E3F` |
-| Accent 3 | `#236B5C` |
-| Accent 4–6 | `#3A5A8C` · `#5B4A93` · `#B9842A` |
-
-**Fonts:** Headings = *Instrument Serif*; Body = *Geist*; Labels/numbers = *Geist Mono*.
-(If unavailable on the deck machine: Georgia for serif, Arial/Inter for sans, any mono for labels.)
-
-**Slide patterns:**
-- **Cover:** warm paper bg, large serif title with one italic forest word, mono eyebrow above, clay dot mark.
-- **Section divider:** `--paper-warm` bg, giant serif number/word, minimal.
-- **Content:** left-aligned, eyebrow → title → ≤3 bullets (sans), lots of margin.
-- **Data:** category colors for series; 3px colored top-rule on stat cards; mono for numbers.
-- **Footer:** mono micro-label + page number in `--muted`, left/right aligned.
-
-**Do**
-- Use one accent per slide; forest for emphasis only.
-- Keep ≥40% of each slide as whitespace.
-- Align everything to a single left margin.
-
-**Don't**
-- No pure black, no cool greys, no gradients except the brand dot.
-- No bold serif, no Title Case headings, no drop shadows on panels.
-- No more than ~3 colors on a single data slide.
-
----
-
-## 9. Token cheat-sheet (copy/paste)
-
-```css
-:root{
-  --paper:#FBF9F4; --paper-warm:#F4EFE5;
-  --ink:#141210; --ink-2:#3A3530; --muted:#8A847B;
-  --line:#E6E1D6; --line-2:#D6CFBE;
-  --accent:#D6612A; --accent-d:#9A4419;
-  --forest:#0A4E3F; --forest-2:#236B5C; --glow:#FFE9D5;
-  --serif:'Instrument Serif',Georgia,serif;
-  --sans:'Geist',system-ui,sans-serif;
-  --mono:'Geist Mono',ui-monospace,monospace;
-}
-```
-
-Category accents: `#3A5A8C #236B5C #5B4A93 #B9842A #D6612A #9A4A4A`
+- shadcn mapping: `primary` is the violet (the primary button, switches), `secondary`, `muted` and `accent` are `paper-2`, `ring` is the violet, `muted-foreground` is `muted`.
+- Fonts: `--font-sans` is Public Sans, `--font-serif`, `--font-heading` and `--font-display` are Fraunces. The app loads the faces: a Next app sets `--font-public-sans` and `--font-fraunces` with `next/font`; a Vite app self-hosts families named "Public Sans" and "Fraunces". `--font-mono` is a system monospace stack, for code only: no label is set in mono any more.
+- Classes: `.eyebrow` (with its hexagon), `.lead`, `.emph` (a heading word in `accent-d`), `.hex` (clips to the hexagon; also `var(--hex)`), `.card-si` (the brand card with its hover).
+- Deprecated v0.1 names still resolve, to be removed in v0.3: `paper-warm` → `paper-2`, `clay` → `brand`, `clay-dark` → `brand-d`, `forest` → `brand-d`, `forest-2` → `brand`, `glow` → `brand-tint`, `line-2` (kept as a stronger input hairline).

@@ -30,7 +30,7 @@ at extraction time, which is the only moment a copy ever is.
 ```jsonc
 // package.json
 "dependencies": {
-  "@systems-impact/ui": "github:Systems-Impact/SI-design#v0.1.0"
+  "@systems-impact/ui": "github:Systems-Impact/SI-design#v0.2.0"
 }
 ```
 
